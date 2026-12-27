@@ -1,12 +1,77 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="ar" dir="rtl">
 <head>
-    <link rel="stylesheet" href="stayle_todo.css">
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>TODO</title>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>مهامي - منظم المهام</title>
+  <link rel="stylesheet" href="stayle_todo.css" />
 </head>
 <body>
-    <h1>Welcom to omar TODO</h1>
+  <div class="app-container">
+    <!-- الهيدر -->
+    <header class="app-header">
+      <h1>مهامي</h1>
+      <p>نظّم مهامك اليومية بسهولة</p>
+    </header>
+
+    <!-- شريط الإحصائيات والتقدم -->
+    <section class="stats-card">
+      <div class="stats-numbers">
+        <div>
+          <span class="stat-label">الكل</span>
+          <strong id="total-count">0</strong>
+        </div>
+        <div>
+          <span class="stat-label">مكتملة</span>
+          <strong id="done-count">0</strong>
+        </div>
+        <div>
+          <span class="stat-label">المتبقية</span>
+          <strong id="pending-count">0</strong>
+        </div>
+      </div>
+      <div class="progress-wrapper">
+        <div class="progress-bar" id="progress-bar"></div>
+      </div>
+      <span class="progress-text" id="progress-text">0% مكتمل</span>
+    </section>
+
+    <!-- نموذج إضافة مهمة -->
+    <form class="task-form" id="task-form">
+      <input
+        type="text"
+        id="task-input"
+        placeholder="اكتب مهمة جديدة..."
+        required
+      />
+      <div class="form-row">
+        <select id="task-category">
+          <option value="دراسة">دراسة</option>
+          <option value="عمل">عمل</option>
+          <option value="شخصي">شخصي</option>
+        </select>
+        <select id="task-priority">
+          <option value="low">أولوية منخفضة</option>
+          <option value="medium" selected>أولوية متوسطة</option>
+          <option value="high">أولوية عالية</option>
+        </select>
+        <button type="submit" class="btn-add">إضافة +</button>
+      </div>
+    </form>
+
+    <!-- أزرار التصفية -->
+    <div class="filters">
+      <button class="filter-btn active" data-filter="all">الكل</button>
+      <button class="filter-btn" data-filter="pending">قيد التنفيذ</button>
+      <button class="filter-btn" data-filter="done">المكتملة</button>
+    </div>
+
+    <!-- قائمة المهام -->
+    <ul class="task-list" id="task-list"></ul>
+
+    <p class="empty-msg" id="empty-msg">لا توجد مهام حالياً. أضف أول مهمة لك!</p>
+  </div>
+
+  <script src="script.js"></script>
 </body>
 </html>
